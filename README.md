@@ -6,6 +6,20 @@ CloudPulse is a MERN-stack web application designed to help engineering teams ma
 
 It allows users to monitor service statuses, report incidents, assign severity levels, update incident progress, and manage service information.
 
+## Screenshots
+
+### Dashboard
+![CloudPulse Dashboard](Screenshots/dashboard1.png)
+
+### Recent incidents and Service Health
+![CloudPulse Dashboard](Screenshots/recent_incidents.png)
+
+### Service Management
+![Service Management](Screenshots/services.png)
+
+### Incident Management
+![Incident Management](Screenshots/incident.png)
+
 ## Features
 
 - **Dashboard:** View an overview of services and incidents.
@@ -88,7 +102,7 @@ CloudPulse
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/TanishqGupta1205/CloudPulse
 cd CloudPulse
 ```
 
