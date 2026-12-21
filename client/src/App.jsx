@@ -8,6 +8,18 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  async function refreshOverview() {
+    setError('')
+    try {
+      const [incidents, services] = await Promise.all([incidentsApi.list(), servicesApi.list()])
+      setOverview({ incidents, services })
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
     let active = true
     Promise.all([incidentsApi.list(), servicesApi.list()])
@@ -24,10 +36,12 @@ function App() {
   }, [])
 
   const openIncidents = overview.incidents.filter((incident) => incident.status !== 'Resolved').length
-  const criticalIncidents = overview.incidents.filter((incident) => incident.severity === 'Critical').length
+  const activeIncidents = overview.incidents.filter((incident) => incident.status !== 'Resolved')
+  const criticalIncidents = activeIncidents.filter((incident) => incident.severity === 'Critical').length
   const operationalServices = overview.services.filter((service) => service.status === 'Operational').length
   const incidentTrend = buildIncidentTrend(overview.incidents)
-  const severityDistribution = buildSeverityDistribution(overview.incidents)
+  const severityDistribution = buildSeverityDistribution(activeIncidents)
+  const resolvedToday = overview.incidents.filter((incident) => incident.status === 'Resolved' && isToday(incident.updatedAt)).length
   const navigation = [
     { id: 'overview', label: 'Overview', icon: '◫' },
     { id: 'incidents', label: 'Incidents', icon: '◉' },
@@ -76,11 +90,11 @@ function App() {
                     <Metric label="Open incidents" value={openIncidents} note={`${criticalIncidents} critical`} icon="◉" tone="rose" />
                     <Metric label="Services monitored" value={overview.services.length} note={`${operationalServices} operational`} icon="▦" tone="blue" />
                     <Metric label="Critical incidents" value={criticalIncidents} note={criticalIncidents ? 'Needs attention' : 'Everything looks calm'} icon="△" tone="amber" />
-                    <Metric label="Resolved today" value={overview.incidents.filter((incident) => incident.status === 'Resolved').length} note="Across your workspace" icon="✓" tone="green" />
+                    <Metric label="Resolved today" value={resolvedToday} note="Based on latest update" icon="✓" tone="green" />
                   </section>
                   <section className="visualization-grid" aria-label="Incident and service visualizations">
                     <IncidentTrendChart days={incidentTrend.days} total={incidentTrend.total} />
-                    <SeverityChart distribution={severityDistribution} total={overview.incidents.length} />
+                    <SeverityChart distribution={severityDistribution} total={activeIncidents.length} />
                   </section>
                   <section className="dashboard-grid">
                     <div className="panel incident-panel">
@@ -95,7 +109,7 @@ function App() {
                 </>
               )}
             </>
-          ) : section === 'incidents' ? <IncidentManagement /> : <ServiceManagement />}
+          ) : section === 'incidents' ? <IncidentManagement onDataChange={refreshOverview} /> : <ServiceManagement onDataChange={refreshOverview} />}
         </div>
       </main>
     </div>
@@ -115,6 +129,12 @@ function localDateKey(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0')
   const day = String(date.getDate()).padStart(2, '0')
   return `${year}-${month}-${day}`
+}
+
+function isToday(value, now = new Date()) {
+  if (!value) return false
+  const date = new Date(value)
+  return !Number.isNaN(date.getTime()) && localDateKey(date) === localDateKey(now)
 }
 
 function buildIncidentTrend(incidents, now = new Date()) {
@@ -187,7 +207,7 @@ function ServiceHealthSummary({ services }) {
   </div>
 }
 
-function IncidentManagement() {
+function IncidentManagement({ onDataChange }) {
   const [incidents, setIncidents] = useState([])
   const [services, setServices] = useState([])
   const [loading, setLoading] = useState(true)
@@ -243,6 +263,7 @@ function IncidentManagement() {
       else await incidentsApi.update(editing, form)
       setEditing(null)
       await refresh()
+      await onDataChange()
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -256,6 +277,7 @@ function IncidentManagement() {
     try {
       await incidentsApi.remove(incident._id)
       await refresh()
+      await onDataChange()
     } catch (requestError) {
       setError(requestError.message)
     }
@@ -269,7 +291,7 @@ function IncidentManagement() {
   </>
 }
 
-function ServiceManagement() {
+function ServiceManagement({ onDataChange }) {
   const [services, setServices] = useState([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -317,6 +339,7 @@ function ServiceManagement() {
       else await servicesApi.update(editing, form)
       setEditing(null)
       await refresh()
+      await onDataChange()
     } catch (requestError) {
       setError(requestError.message)
     } finally {
@@ -331,6 +354,7 @@ function ServiceManagement() {
     try {
       await servicesApi.remove(service._id)
       await refresh()
+      await onDataChange()
     } catch (requestError) {
       setError(requestError.message)
     }
