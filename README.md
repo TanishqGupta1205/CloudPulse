@@ -139,19 +139,46 @@ The application should be tested for:
 
 ## AI-Assisted Development – Code0
 
-Code0 was used during development as an AI-assisted coding and debugging tool.
+Code0 (VS Code Extension) was used during the development of CloudPulse to assist with code understanding, frontend implementation, dashboard visualization, and verification.
 
-The following activities document its actual contributions:
+### Code0-Assisted Development Activities
 
-1. **Incident Model Review:** Used Code0 to inspect the Mongoose Incident schema and identify a validation issue involving the required description field. Independently reviewed the schema and its validation rules.
+**1. Incident Model Review**
+- Used Code0 to inspect and understand the existing `Incident.js` Mongoose model.
+- Reviewed schema fields, data types, validation rules, severity levels, incident statuses, and service references.
+- Independently verified the model structure and identified a validation issue involving the description field.
 
-2. **[Add actual Code0 activity]:** Describe the task, what Code0 suggested, and how you verified the result.
+**2. React Frontend Implementation Planning**
+- Used Code0 to inspect the existing CloudPulse frontend and plan the React dashboard, incident management, and service management implementation.
+- Defined the frontend requirements, API integration approach, loading states, error handling, and CRUD workflows.
+- Reviewed the proposed implementation plan before approving it.
 
-3. **[Add actual Code0 activity]:** Describe the task, what Code0 helped with, and the final outcome.
+**3. Dashboard Visualization Implementation**
+- Used Code0 to implement dashboard visualizations in `App.jsx` and `App.css`.
+- Added a seven-day incident trend using incident creation dates (`createdAt`).
+- Added incident severity distribution and service health breakdown using actual API data.
+- Independently reviewed the visualizations and their data sources.
 
-4. **[Optional actual Code0 activity]:** Describe another development or debugging task.
+**4. Error Handling and Dashboard Refinement**
+- Used Code0 to improve dashboard request error handling.
+- Ensured that API failures display a dedicated error state instead of incorrectly displaying zero-count charts.
+- Maintained separate loading, empty-data, and error states.
+- Preserved the existing sidebar, theme, and incident and service CRUD functionality.
 
-All generated or suggested code was reviewed and tested as part of the development process.
+**5. Code Quality and Build Verification**
+- Used Code0 to run frontend lint and production build checks after implementation.
+- Verified that the following commands completed successfully:
+
+```bash
+npm.cmd --prefix client run lint
+npm.cmd --prefix client run build
+```
+
+- Lint completed without findings, and the production build exited successfully.
+
+### Independent Verification
+
+Code0 was used as a development assistant, not as a replacement for understanding or testing the application. Its suggestions and changes were reviewed, and the frontend was checked using lint and production build commands. API-dependent functionality was also intended to be verified against the existing Express backend.
 
 ## Future Improvements
 
