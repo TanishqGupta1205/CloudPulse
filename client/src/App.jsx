@@ -1,6 +1,17 @@
+
 import { useEffect, useState } from 'react'
 import { incidentsApi, servicesApi } from './lib/api'
 import './App.css'
+
+function getGreeting() {
+  const hour = new Date().getHours()
+
+  if (hour >= 5 && hour < 12) return 'Good morning'
+  if (hour >= 12 && hour < 17) return 'Good afternoon'
+  if (hour >= 17 && hour < 21) return 'Good evening'
+
+  return 'Welcome back'
+}
 
 function App() {
   const [section, setSection] = useState('overview')
@@ -42,6 +53,7 @@ function App() {
   const incidentTrend = buildIncidentTrend(overview.incidents)
   const severityDistribution = buildSeverityDistribution(activeIncidents)
   const resolvedToday = overview.incidents.filter((incident) => incident.status === 'Resolved' && isToday(incident.updatedAt)).length
+
   const navigation = [
     { id: 'overview', label: 'Overview', icon: '◫' },
     { id: 'incidents', label: 'Incidents', icon: '◉' },
@@ -81,7 +93,11 @@ function App() {
           {section === 'overview' ? (
             <>
               <div className="page-heading">
-                <div><p className="eyebrow">MONITORING CENTER</p><h1>Good morning</h1><p className="page-subtitle">Here’s what’s happening across your services today.</p></div>
+                <div>
+                  <p className="eyebrow">MONITORING CENTER</p>
+                  <h1>{getGreeting()}</h1>
+                  <p className="page-subtitle">Here’s what’s happening across your services today.</p>
+                </div>
                 <span className="live-badge"><span className="status-dot" />Live overview</span>
               </div>
               {loading ? <div className="loading-state" role="status"><span className="spinner" />Loading your workspace…</div> : error ? <div className="dashboard-error" role="alert"><span className="error-mark" aria-hidden="true">!</span><strong>We couldn’t load your workspace</strong><p>{error}</p><button className="secondary-button" type="button" onClick={() => window.location.reload()}>Try again</button></div> : (
