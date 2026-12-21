@@ -151,10 +151,6 @@ The application should be tested for:
 - Validating required fields and invalid inputs.
 - Checking frontend API integration and error handling.
 
-## AI-Assisted Development – Code0
-
-Code0 (VS Code Extension) was used during the development of CloudPulse to assist with code understanding, frontend implementation, dashboard visualization, and verification.
-
 
 ## AI-Assisted Development – Code0
 
