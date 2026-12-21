@@ -155,44 +155,25 @@ The application should be tested for:
 
 Code0 (VS Code Extension) was used during the development of CloudPulse to assist with code understanding, frontend implementation, dashboard visualization, and verification.
 
+
+## AI-Assisted Development – Code0
+
+Code0 (VS Code Extension) was used during the development of CloudPulse to assist with code understanding, frontend planning, dashboard implementation, error handling, and code verification.
+
 ### Code0-Assisted Development Activities
 
-**1. Incident Model Review**
-- Used Code0 to inspect and understand the existing `Incident.js` Mongoose model.
-- Reviewed schema fields, data types, validation rules, severity levels, incident statuses, and service references.
-- Independently verified the model structure and identified a validation issue involving the description field.
-
-**2. React Frontend Implementation Planning**
-- Used Code0 to inspect the existing CloudPulse frontend and plan the React dashboard, incident management, and service management implementation.
-- Defined the frontend requirements, API integration approach, loading states, error handling, and CRUD workflows.
-- Reviewed the proposed implementation plan before approving it.
-
-**3. Dashboard Visualization Implementation**
-- Used Code0 to implement dashboard visualizations in `App.jsx` and `App.css`.
-- Added a seven-day incident trend using incident creation dates (`createdAt`).
-- Added incident severity distribution and service health breakdown using actual API data.
-- Independently reviewed the visualizations and their data sources.
-
-**4. Error Handling and Dashboard Refinement**
-- Used Code0 to improve dashboard request error handling.
-- Ensured that API failures display a dedicated error state instead of incorrectly displaying zero-count charts.
-- Maintained separate loading, empty-data, and error states.
-- Preserved the existing sidebar, theme, and incident and service CRUD functionality.
-
-**5. Code Quality and Build Verification**
-- Used Code0 to run frontend lint and production build checks after implementation.
-- Verified that the following commands completed successfully:
-
-```bash
-npm.cmd --prefix client run lint
-npm.cmd --prefix client run build
-```
-
-- Lint completed without findings, and the production build exited successfully.
+| No. | Activity | Code0 Contribution | Independent Verification |
+|---|---|---|---|
+| 1 | Incident Model Review | Inspected the `Incident.js` Mongoose model and helped understand schema fields, data types, validation rules, severity levels, incident statuses, and service references. Identified a validation typo involving the description field. | Reviewed the suggested correction and checked that the description field used the correct `required` validation property. Verified that the schema matched the incident management requirements. |
+| 2 | React Frontend Implementation Planning | Inspected the existing frontend and prepared an implementation plan for the dashboard, incident management, and service management. Suggested approaches for API integration, loading states, error handling, and CRUD workflows. | Reviewed the proposed plan before approving it. Checked that the planned features matched the existing backend APIs and project requirements. |
+| 3 | Dashboard Visualization Implementation | Modified `App.jsx` and `App.css` to implement a seven-day incident trend, incident severity distribution, and service health breakdown using application data. | Reviewed the dashboard calculations and data sources. Checked that the incident trend used creation dates and that the visualizations reflected the available incident and service data. |
+| 4 | Error Handling and Dashboard Refinement | Improved dashboard API error handling, added a dedicated error state, maintained separate loading and empty-data states, and refined dashboard spacing, layout, and responsiveness. | Reviewed the updated error-handling logic and checked that API failures were not incorrectly displayed as zero-count charts. Reviewed the existing service and incident CRUD functionality. |
+| 5 | Code Quality and Build Verification | Used Code0 to run frontend lint and production build checks after implementation. | Reviewed the command outputs and confirmed that lint completed without findings and the production build completed successfully. |
 
 ### Independent Verification
 
-Code0 was used as a development assistant, not as a replacement for understanding or testing the application. Its suggestions and changes were reviewed, and the frontend was checked using lint and production build commands. API-dependent functionality was also intended to be verified against the existing Express backend.
+Code0 was used as a development assistant, not as a replacement for understanding or testing the application. Its suggestions and code modifications were reviewed to ensure they aligned with the project requirements. Frontend lint and production build checks were completed successfully.
+
 
 ## Future Improvements
 
