@@ -6,6 +6,7 @@ CloudPulse is a MERN-stack web application designed to help engineering teams ma
 
 It allows users to monitor service statuses, report incidents, assign severity levels, update incident progress, and manage service information.
 
+
 ## Screenshots
 
 ### Dashboard
@@ -91,10 +92,10 @@ CloudPulse
 | PUT | `/api/incidents/:id` | Update an incident |
 | DELETE | `/api/incidents/:id` | Delete an incident |
 
+
 ## Installation and Setup
 
 ### Prerequisites
-
 - Node.js and npm
 - MongoDB Atlas account or local MongoDB installation
 - Git
@@ -102,7 +103,7 @@ CloudPulse
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/TanishqGupta1205/CloudPulse
+git clone https://github.com/TanishqGupta1205/CloudPulse.git
 cd CloudPulse
 ```
 
@@ -113,7 +114,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside the server directory:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5000
@@ -128,7 +129,7 @@ npm run dev
 
 ### 3. Setup the frontend
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -137,6 +138,7 @@ npm run dev
 ```
 
 Open the local URL displayed by Vite in your browser.
+
 
 ## Testing
 
