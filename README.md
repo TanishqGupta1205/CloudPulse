@@ -67,7 +67,7 @@ CloudPulse
 │   │   └── incidentRoutes.js
 │   │
 │   ├── server.js
-│   └── .env
+│   └── .env (created locally, not committed)
 │
 └── README.md
 ```
